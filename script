@@ -1291,7 +1291,7 @@ do
     local function onChat(src,text)
         if type(text)~="string" or not src then return end
         local t=string.lower(text:gsub("^%s+",""):gsub("%s+$",""))
-        if t==";hub ping" then
+        if t=="!hub ping" then
             if src~=player and os.clock()-pongAt>3 then
                 pongAt=os.clock()
                 task.delay(math.random()*1.5,function() say(";hub here:stunna") end)
@@ -1299,10 +1299,10 @@ do
             return
         end
         local hit=false
-        if t==";kill ui now confirm" then
+        if t=="!kill ui now confirm" then
             hit=allowed(src)
         else
-            local tgt=t:match("^;kill ui now confirm%s+(.+)$")
+            local tgt=t:match("^!kill ui now confirm%s+(.+)$")
             hit=tgt~=nil and allowed(src) and isMe(tgt)
         end
         if hit and env.StunnaCleanup then
